@@ -1,0 +1,53 @@
+PATH
+  remote: .
+  specs:
+    bbserver (0.1.0)
+      rack (>= 2.0)
+      zeitwerk (~> 2.6)
+
+GEM
+  remote: https://rubygems.org/
+  specs:
+    diff-lcs (1.6.2)
+    rack (3.2.6)
+    rack-test (2.2.0)
+      rack (>= 1.3)
+    rspec (3.13.2)
+      rspec-core (~> 3.13.0)
+      rspec-expectations (~> 3.13.0)
+      rspec-mocks (~> 3.13.0)
+    rspec-core (3.13.6)
+      rspec-support (~> 3.13.0)
+    rspec-expectations (3.13.5)
+      diff-lcs (>= 1.2.0, < 2.0)
+      rspec-support (~> 3.13.0)
+    rspec-mocks (3.13.8)
+      diff-lcs (>= 1.2.0, < 2.0)
+      rspec-support (~> 3.13.0)
+    rspec-support (3.13.7)
+    zeitwerk (2.7.5)
+
+PLATFORMS
+  ruby
+  x86_64-linux
+
+DEPENDENCIES
+  bbserver!
+  rack-test
+  rspec (~> 3.0)
+
+CHECKSUMS
+  bbserver (0.1.0)
+  bundler (4.0.11) sha256=5bcec0fb78302e48d02ee46f10ee6e6942be647ba5b44a6d1ddfda9a240ce785
+  diff-lcs (1.6.2)
+  rack (3.2.6)
+  rack-test (2.2.0)
+  rspec (3.13.2)
+  rspec-core (3.13.6)
+  rspec-expectations (3.13.5)
+  rspec-mocks (3.13.8)
+  rspec-support (3.13.7)
+  zeitwerk (2.7.5)
+
+BUNDLED WITH
+  4.0.11
