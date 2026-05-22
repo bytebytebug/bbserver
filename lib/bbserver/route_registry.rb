@@ -25,25 +25,63 @@ module BBServer
       @routes.find(&:any?)
     end
 
-    [:get, :post, :put, :delete, :patch, :head, :options].each do |http_verb|
-      define_method(http_verb) do |path|
-        raise RuntimeError, "Cannot register routes after ANY handler" if has_any?
-        route = Route.new(method: http_verb.to_s.upcase, path: path, middlewares: @middlewares.dup)
-        @routes << route
-        route
-      end
+    def get(path)
+      raise_if_any_registered
+      register_route(:GET, path)
     end
 
-    def find(path)
-      @routes.find { |r| r.path == path }
+    def post(path)
+      raise_if_any_registered
+      register_route(:POST, path)
+    end
+
+    def put(path)
+      raise_if_any_registered
+      register_route(:PUT, path)
+    end
+
+    def delete(path)
+      raise_if_any_registered
+      register_route(:DELETE, path)
+    end
+
+    def patch(path)
+      raise_if_any_registered
+      register_route(:PATCH, path)
+    end
+
+    def head(path)
+      raise_if_any_registered
+      register_route(:HEAD, path)
+    end
+
+    def options(path)
+      raise_if_any_registered
+      register_route(:OPTIONS, path)
+    end
+
+    def list
+      @routes
     end
 
     def length
       @routes.length
     end
 
-    def list
-      @routes
+    private
+
+    def raise_if_any_registered
+      raise RuntimeError, "Cannot register routes after ANY handler" if has_any?
+    end
+
+    def register_route(method, path)
+      route = Route.new(method: method.to_s.upcase, path: path, middlewares: @middlewares.dup)
+      @routes << route
+      route
+    end
+
+    def find(path)
+      @routes.find { |r| r.path == path }
     end
   end
 end

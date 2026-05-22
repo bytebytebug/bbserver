@@ -1,0 +1,6 @@
+module BBServer
+  class RouteNotFoundError < StandardError
+  end
+  class RouteConfigurationError < StandardError
+  end
+end

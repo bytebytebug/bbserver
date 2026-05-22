@@ -1,0 +1,14 @@
+module BBServer
+  class Response
+    @status: Integer
+    @headers: Hash[String, String]
+    @body: Array[String]
+
+    def initialize: () -> void
+    def write_status: (Integer) -> void
+    def write_header: (String, String) -> void
+    def has_header?: (String) -> bool
+    def write_body: (String) -> void
+    def to_rack: () -> Array[untyped]
+  end
+end

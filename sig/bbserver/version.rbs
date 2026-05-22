@@ -1,0 +1,3 @@
+module BBServer
+  VERSION: String
+end

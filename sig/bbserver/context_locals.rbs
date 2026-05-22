@@ -1,0 +1,7 @@
+module BBServer
+  class ContextLocals
+    def initialize: () -> void
+    def method_missing: (Symbol, *untyped) { () -> untyped } -> untyped
+    def respond_to_missing?: (Symbol, ?bool) -> bool
+  end
+end

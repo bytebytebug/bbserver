@@ -1,0 +1,6 @@
+module BBServer
+  class Server
+    def initialize: (ServerContext) -> void
+    def call: (Hash[untyped, untyped] env) -> Array[untyped]
+  end
+end

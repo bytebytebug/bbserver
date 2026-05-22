@@ -1,0 +1,6 @@
+module BBServer
+  class ExecutionStack
+    def initialize: (Class, Array[Proc]) -> void
+    def execute: (HttpContext) -> untyped
+  end
+end

@@ -1,0 +1,36 @@
+module BBServer
+  class RouteRegistry
+    @routes: Array[Route]
+    @middlewares: Array[Proc]
+
+    def initialize: () -> void
+
+    def use: () { () -> untyped } -> untyped
+
+    def any: () -> Route
+
+    def has_any?: () -> bool
+
+    def get_any: () -> Route?
+
+    def get: (String path) -> Route
+    def post: (String path) -> Route
+    def put: (String path) -> Route
+    def delete: (String path) -> Route
+    def patch: (String path) -> Route
+    def head: (String path) -> Route
+    def options: (String path) -> Route
+
+    def find: (String path) -> Route?
+
+    def length: () -> Integer
+
+    def list: () -> Array[Route]
+
+    private
+
+    def raise_if_any_registered: () -> void
+
+    def register_route: (Symbol method, String path) -> Route
+  end
+end

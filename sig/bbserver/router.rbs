@@ -1,0 +1,10 @@
+module BBServer
+  class Router
+    @routes: RouteRegistry
+
+    def initialize: (RouteRegistry) -> void
+    def match: (Request) -> Array[untyped]
+    private
+    def find_route: (String, String) -> [Route, Hash[Symbol, String]]?
+  end
+end

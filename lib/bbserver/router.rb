@@ -29,15 +29,19 @@ module BBServer
         
         next unless route.method == method
         
-        parts = route.path.split('/')
+        route_path = route.path
+        next unless route_path.is_a?(String)
+        parts = route_path.split('/')
         path_parts = path.split('/')
         
         next unless parts.size == path_parts.size
         
+        # @type var params: Hash[Symbol, String]
         params = {}
         match = parts.each_with_index.all? do |part, i|
           if part.start_with?(':')
-            params[part[1..-1].to_sym] = path_parts[i]
+            part_name = part[1..-1]
+            params[part_name.to_sym] = path_parts[i] if part_name
             true
           else
             part == path_parts[i]

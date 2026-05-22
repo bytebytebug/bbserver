@@ -1,0 +1,7 @@
+module BBServer
+  class Request
+    attr_reader env: Hash[untyped, untyped]
+    def initialize: (Hash[untyped, untyped] env) -> void
+    def body: () -> String
+  end
+end

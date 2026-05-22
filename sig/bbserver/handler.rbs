@@ -1,0 +1,7 @@
+module BBServer
+  class Handler
+    attr_reader context: HttpContext
+    def initialize: (HttpContext) -> void
+    def handle: () -> untyped
+  end
+end

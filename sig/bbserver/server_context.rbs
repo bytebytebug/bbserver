@@ -1,0 +1,7 @@
+module BBServer
+  class ServerContext
+    attr_reader routes: RouteRegistry
+    def initialize: () -> void
+    def set_routes: (RouteRegistry) -> RouteRegistry
+  end
+end

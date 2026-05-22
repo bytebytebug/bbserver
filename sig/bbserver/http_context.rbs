@@ -1,0 +1,9 @@
+module BBServer
+  class HttpContext
+    attr_reader request: Request
+    attr_reader response: Response
+    attr_reader server_context: ServerContext
+    attr_reader params: Params
+    def initialize: (ServerContext, Request, Response, Params) -> void
+  end
+end
