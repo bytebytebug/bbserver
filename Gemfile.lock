@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    bbserver (0.1.0)
+    bbserver (0.2.0)
       rack (>= 2.0)
       zeitwerk (~> 2.6)
 
@@ -37,7 +37,7 @@ DEPENDENCIES
   rspec (~> 3.0)
 
 CHECKSUMS
-  bbserver (0.1.0)
+  bbserver (0.2.0)
   bundler (4.0.11) sha256=5bcec0fb78302e48d02ee46f10ee6e6942be647ba5b44a6d1ddfda9a240ce785
   diff-lcs (1.6.2)
   rack (3.2.6)
