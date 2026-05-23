@@ -1,0 +1,5 @@
+module BBServer
+  class Middleware
+    def call: (HttpContext ctx, Proc app) -> untyped
+  end
+end

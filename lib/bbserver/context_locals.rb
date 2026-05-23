@@ -3,15 +3,22 @@
 module BBServer
   class ContextLocals
     def initialize
-      @storage: Hash[Symbol, untyped] = {}
+      @storage = {}
+    end
+
+    def get(key)
+      @storage[key.to_sym]
+    end
+
+    def set(key, value)
+      @storage[key.to_sym] = value
     end
 
     def method_missing(name, *args, &block)
       if name.to_s.end_with?('=')
-        key = name.to_s.chomp('=').to_sym
-        @storage[key] = args.first
-      elsif @storage.key?(name)
-        @storage[name]
+        set(name.to_s.chomp('='), args.first)
+      elsif @storage.key?(name.to_sym)
+        get(name)
       else
         super
       end

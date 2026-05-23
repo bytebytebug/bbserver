@@ -3,23 +3,30 @@
 require "integration_helper"
 
 RSpec.describe "Middleware Order Integration" do
+  class Middleware1 < BBServer::Middleware
+    def call()
+      
+      @next.call
+
+      @context.response.write_header("X-Middleware-1", "true")
+    end
+  end
+
+  class Middleware2 < BBServer::Middleware
+    def call()
+      @next.call
+      if @context.response.has_header?("X-Middleware-1")
+        @context.response.write_header("X-Middleware-2", "true")
+      end
+    end
+  end
+
   let(:server) do
     context = BBServer::ServerContext.new
     routes = BBServer::RouteRegistry.new
     
-    # Middleware 2: Depende do m1
-    routes.use do |ctx, next_step| 
-      next_step.call(ctx)
-      if ctx.response.has_header?("X-Middleware-1")
-      ctx.response.write_header("X-Middleware-2", "true")
-      end
-    end
-
-    # Middleware 1: Adiciona o header
-    routes.use do |ctx, next_step|
-      next_step.call(ctx)
-      ctx.response.write_header("X-Middleware-1", "true")
-    end
+    routes.use { Middleware2 }
+    routes.use { Middleware1 }
     
     routes.any.call { BBServer::Handlers::NotFoundHandler }
     

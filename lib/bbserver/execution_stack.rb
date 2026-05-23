@@ -10,17 +10,26 @@ module BBServer
     def execute(context)
       chain = @middlewares.dup
       
-      process = proc do |ctx|
-        if chain.empty?
-          handler = @handler_class.new(ctx)
-          handler.handle
-        else
-          middleware = chain.shift
-          middleware.call(ctx, process)
+      executor = Class.new do
+        def initialize(chain, handler_class, ctx)
+          @chain = chain
+          @handler_class = handler_class
+          @ctx = ctx
         end
-      end
+
+        def call
+          if @chain.empty?
+            handler = @handler_class.new(@ctx)
+            handler.handle
+          else
+            middleware_class = @chain.shift.call
+            middleware = middleware_class.new(@ctx, self)
+            middleware.call
+          end
+        end
+      end.new(chain, @handler_class, context)
       
-      process.call(context)
+      executor.call
     end
   end
 end

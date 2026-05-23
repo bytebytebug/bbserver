@@ -9,14 +9,17 @@ RSpec.describe "Complete Integration" do
     routes = BBServer::RouteRegistry.new
     
     # Middleware: Auth simulation
-    routes.use do |ctx, next_step|
-      if ctx.request.env["HTTP_AUTHORIZATION"] == "123456token"
-        next_step.call(ctx)
-      else
-        ctx.response.write_status 401
-        ctx.response.write_body "Unauthorized"
+    class AuthMiddleware < BBServer::Middleware
+      def call
+        if @context.request.env["HTTP_AUTHORIZATION"] == "123456token"
+          @next.call
+        else
+          @context.response.write_status 401
+          @context.response.write_body "Unauthorized"
+        end
       end
     end
+    routes.use { AuthMiddleware }
 
     # CRUD Handlers
     create_handler = Class.new do

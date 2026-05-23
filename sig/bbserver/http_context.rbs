@@ -4,6 +4,7 @@ module BBServer
     attr_reader response: Response
     attr_reader server_context: ServerContext
     attr_reader params: Params
+    attr_reader locals: ContextLocals
     def initialize: (ServerContext, Request, Response, Params) -> void
   end
 end

@@ -11,5 +11,9 @@ module BBServer
     def body
       @body ||= env["rack.input"].read
     end
+
+    def ip
+      env["REMOTE_ADDR"]
+    end
   end
 end

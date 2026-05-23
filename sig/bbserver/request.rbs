@@ -3,5 +3,6 @@ module BBServer
     attr_reader env: Hash[untyped, untyped]
     def initialize: (Hash[untyped, untyped] env) -> void
     def body: () -> String
+    def ip: () -> String
   end
 end
