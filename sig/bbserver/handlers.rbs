@@ -1,7 +1,6 @@
 module BBServer
   module Handlers
-    class NotFoundHandler
-      def initialize: (HttpContext) -> void
+    class NotFoundHandler < Handler
       def handle: () -> untyped
     end
   end

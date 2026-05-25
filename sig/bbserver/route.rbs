@@ -1,11 +1,17 @@
 module BBServer
   class Route
+    @method: String?
+    @path: String?
+    @middlewares: Array[Proc]
+    @any: bool
+    @handler_proc: Proc
+
     attr_reader middlewares: Array[Proc]
     attr_reader handler_proc: Proc
     def self.any: (?Array[Proc] middlewares) -> Route
     def initialize: (?method: String?, ?path: String?, ?middlewares: Array[Proc], ?any: bool) -> void
-    def method: () -> String?
-    def path: () -> String?
+    def method: () -> String
+    def path: () -> String
     def any?: () -> bool
     def use: () { () -> untyped } -> self
     def call: () { () -> untyped } -> untyped

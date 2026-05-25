@@ -18,13 +18,15 @@ module BBServer
     end
 
     def method
-      raise RuntimeError, "Method is not defined for this route" if @method.nil?
-      @method
+      m = @method
+      raise RuntimeError, "Method is not defined for this route" if m.nil?
+      m
     end
 
     def path
-      raise RuntimeError, "Path is not defined for this route" if @path.nil?
-      @path
+      p = @path
+      raise RuntimeError, "Path is not defined for this route" if p.nil?
+      p
     end
 
     def any?

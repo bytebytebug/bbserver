@@ -1,8 +1,8 @@
 module BBServer
   class Params
-    @data: Hash[untyped, untyped]
-    def initialize: (?Hash[untyped, untyped] data) -> void
-    def []: (untyped key) -> untyped
-    def get: (untyped key) -> untyped
+    @data: Hash[Symbol, String]
+    def initialize: (?Hash[Symbol, String] data) -> void
+    def []: (Symbol | String key) -> String?
+    def get: (Symbol | String key) -> String?
   end
 end

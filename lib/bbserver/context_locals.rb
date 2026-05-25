@@ -3,7 +3,7 @@
 module BBServer
   class ContextLocals
     def initialize
-      @storage = {}
+      @storage = {} #: Hash[Symbol, untyped]
     end
 
     def get(key)

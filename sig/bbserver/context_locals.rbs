@@ -1,5 +1,7 @@
 module BBServer
   class ContextLocals
+    @storage: Hash[Symbol, untyped]
+
     def initialize: () -> void
     def get: (Symbol | String) -> untyped
     def set: (Symbol | String, untyped) -> untyped

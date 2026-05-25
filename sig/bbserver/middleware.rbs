@@ -1,5 +1,13 @@
 module BBServer
   class Middleware
-    def call: (HttpContext ctx, Proc app) -> untyped
+    @context: HttpContext
+    @next: _Executor
+
+    def initialize: (HttpContext context, _Executor next_executor) -> void
+    def call: () -> untyped
+
+    interface _Executor
+      def call: () -> untyped
+    end
   end
 end

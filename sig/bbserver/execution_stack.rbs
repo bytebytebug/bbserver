@@ -1,6 +1,18 @@
 module BBServer
   class ExecutionStack
-    def initialize: (Class, Array[Proc]) -> void
+    @handler_class: singleton(Handler)
+    @middlewares: Array[Proc]
+
+    def initialize: (singleton(Handler) handler_class, Array[Proc] middlewares) -> void
     def execute: (HttpContext) -> untyped
+
+    class Executor
+      @chain: Array[Proc]
+      @handler_class: singleton(Handler)
+      @context: HttpContext
+
+      def initialize: (Array[Proc] chain, singleton(Handler) handler_class, HttpContext context) -> void
+      def call: () -> untyped
+    end
   end
 end
